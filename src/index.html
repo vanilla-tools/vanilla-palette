@@ -9,6 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vanilla-palette</title>
+<!--@host--><meta name="claude:search" content="vanilla-palette is a pixel-art palette workbench with tabs. It shades a test sphere with every color ramp, compares brightness in grayscale, flags near-duplicate and overly pure colors, builds ramps from sliders or color harmonies, shows the palette as a hue wheel or 3D color space, and simulates color blindness with suggested corrections. Palettes can be saved in the browser and exported as .pal, .gpl, hex, CSS, SCSS, SVG, LaTeX, JSON and CSV. Similar to a palette tester or ramp builder for Aseprite or Pixel Studio."><!--/@host-->
 <meta name="description" content="vanilla-palette is a free pixel-art palette workbench. Test color ramps on shaded spheres, build ramps and color harmonies, check brightness, duplicates and color-blind safety, save palettes in your browser and export them as .pal, .gpl, CSS and more.">
 <meta name="theme-color" content="#1b1b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23d79b34' d='M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%23f4bc46' d='M2 1h3v1h1v2h-3v1h-2v-3h1z'/%3E%3Cpath fill='%23fbde6d' d='M2 2h2v1h-1v1h-1z'/%3E%3Cpath fill='%2397561d' d='M7 3h1v3h-1v1h-1v1h-3v-1h2v-1h1v-1h1z'/%3E%3C/svg%3E">
@@ -438,7 +439,7 @@ button.quiet{border-color:transparent;background:none;color:var(--mute)}
    Links must start with https://. A link that is left empty does not show.
    ====================================================================== */
 const SITE={name:'vanilla-palette',itch:'',home:'',tip:''};
-const VERSION='1.0';
+const VERSION='@@VERSION@@';
 const APP=String(SITE.name||'').trim()||'vanilla-palette',SLUG=APP.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'palette';
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'')?u.replace(/\/+$/,''):'';
 const ITCH_URL=okUrl(SITE.itch),HOME_URL=okUrl(SITE.home),TIP_URL=okUrl(SITE.tip)||(ITCH_URL?ITCH_URL+'/purchase':'');
@@ -448,7 +449,8 @@ const ON_ITCH=/(^|\.)(itch\.zone|hwcdn\.net)$/i.test(location.hostname);
 if(FRAMED&&ON_ITCH)document.documentElement.classList.add('inframe');
 const toTop=()=>(document.documentElement.classList.contains('inframe')?document.body:window).scrollTo(0,0);
 
-const PRESETS={"inperfect 128":[["Gray",["13121e","343442","52525e","6e6e7f","8b8c9d","ababb8","ccccda","f4f4fc"]],["Warm gray",["312621","463a31","635243","7e6d5c","998b78","b7a993","d1c7b3","dddad5"]],["Dusty rose",["2c1a2c","4b304a","6c4668","8b6185","a980a0","c6a0bc","e5c2d9","fcdef1"]],["Sage",["19251e","303f35","485b4c","637863","81977c","a0b694","c1d6ad","dfefc4"]],["Skin",["2d1516","502b32","774644","a65641","cc7749","f49745","f4bf82","fae2ba"]],["Brown / gold",["492014","71391a","97561d","b87628","d79b34","f4bc46","fbde6d","fefac4"]],["Yellow",["291d07","53330c","724e16","936f24","b59635","d4bf49","e3e95e","eefe96"]],["Red",["410620","551837","81354a","af4958","df5d5f","f48a7c","fac0b2","fee5dd"]],["Pink",["300627","65114c","8d2666","b73b7f","e35098","f783af","fab9cb","fbd1da"]],["Magenta",["391c3d","522558","77387c","9e4ba3","c85eca","e683e4","fab1f5","fbccfb"]],["Purple",["2f0e4e","492173","67379d","8356bc","9d7bd1","b99fe5","d5c3f9","e1e2fc"]],["Blue",["1e1c3e","3c335b","55488a","5a6bb2","608cdd","6fb0f5","a0d0f9","caeeff"]],["Azure",["092458","0d3b6c","18598a","247aa8","309bc6","3dbfe4","6ae1f9","97f1fb"]],["Teal",["0b2733","0d3e47","305b5c","327e7c","3da096","49c3b0","5ae7ce","c0f7e6"]],["Green",["081f15","104839","296448","288458","4da457","7bc24e","b3de5b","caf9ad"]],["Olive",["1f2a0f","333f1a","505a2c","6c7739","8c9448","acb25b","cdcf86","e8e89d"]]],"inperfect 112":[["Gray",["13121e","343442","52525e","6e6e7f","8b8c9d","ababb8","ccccda","f4f4fc"]],["Warm gray",["312621","463a31","635243","7e6d5c","998b78","b7a993","d1c7b3","dddad5"]],["Skin",["2d1516","502b32","774644","a65641","cc7749","f49745","f4bf82","fae2ba"]],["Brown / gold",["492014","71391a","97561d","b87628","d79b34","f4bc46","fbde6d","fefac4"]],["Yellow",["291d07","53330c","724e16","936f24","b59635","d4bf49","e3e95e","eefe96"]],["Red",["410620","551837","81354a","af4958","df5d5f","f48a7c","fac0b2","fee5dd"]],["Pink",["300627","65114c","8d2666","b73b7f","e35098","f783af","fab9cb","fbd1da"]],["Magenta",["391c3d","522558","77387c","9e4ba3","c85eca","e683e4","fab1f5","fbccfb"]],["Purple",["2f0e4e","492173","67379d","8356bc","9d7bd1","b99fe5","d5c3f9","eae1fc"]],["Blue",["1e1c3e","3c335b","55488a","5a6bb2","608cdd","6fb0f5","a0d0f9","caeeff"]],["Azure",["092458","0d3b6c","18598a","247aa8","309bc6","3dbfe4","6ae1f9","97f1fb"]],["Teal",["0b2733","0d3e47","305b5c","327e7c","3da096","49c3b0","5ae7ce","c0f7e6"]],["Green",["081f15","104839","296448","288458","4da457","7bc24e","b3de5b","caf9ad"]],["Olive",["1f2a0f","333f1a","505a2c","6c7739","8c9448","acb25b","cdcf86","e8e89d"]]],"inperfect 64":[["Gray",["13121e","343442","52525e","6e6e7f","8b8c9d","ababb8","ccccda","f4f4fc"]],["Warm gray",["312621","463a31","635243","7e6d5c","998b78","b7a993","d1c7b3","dddad5"]],["Skin",["2d1516","774644","cc7749","f4bf82"]],["Brown / gold",["492014","97561d","d79b34","fbde6d"]],["Yellow",["291d07","724e16","b59635","e3e95e"]],["Red",["410620","81354a","df5d5f","fac0b2"]],["Pink",["300627","8d2666","e35098","fab9cb"]],["Magenta",["391c3d","77387c","c85eca","fab1f5"]],["Purple",["2f0e4e","67379d","9d7bd1","d5c3f9"]],["Blue",["1e1c3e","55488a","608cdd","a0d0f9"]],["Azure",["092458","18598a","309bc6","6ae1f9"]],["Teal",["0b2733","305b5c","3da096","5ae7ce"]],["Green",["081f15","296448","4da457","b3de5b"]],["Olive",["1f2a0f","505a2c","8c9448","cdcf86"]]],"inperfect 56":[["Gray",["13121e","52525e","ababb8","f4f4fc"]],["Warm gray",["312621","635243","998b78","d1c7b3"]],["Skin",["2d1516","774644","cc7749","f4bf82"]],["Brown / gold",["492014","97561d","d79b34","fbde6d"]],["Yellow",["291d07","724e16","b59635","e3e95e"]],["Red",["410620","81354a","df5d5f","fac0b2"]],["Pink",["300627","8d2666","e35098","fab9cb"]],["Magenta",["391c3d","77387c","c85eca","fab1f5"]],["Purple",["2f0e4e","67379d","9d7bd1","d5c3f9"]],["Blue",["1e1c3e","55488a","608cdd","a0d0f9"]],["Azure",["092458","18598a","309bc6","6ae1f9"]],["Teal",["0b2733","305b5c","3da096","5ae7ce"]],["Green",["081f15","296448","4da457","b3de5b"]],["Olive",["1f2a0f","505a2c","8c9448","cdcf86"]]],"inperfect 32":[["Gray",["13121e","52525e","ababb8","f4f4fc"]],["Skin",["2d1516","774644","cc7749","f4bf82"]],["Brown / gold",["492014","97561d","d79b34","fbde6d"]],["Red",["410620","81354a","df5d5f","fac0b2"]],["Magenta",["391c3d","77387c","c85eca","fab1f5"]],["Purple",["2f0e4e","67379d","9d7bd1","d5c3f9"]],["Azure",["092458","18598a","309bc6","6ae1f9"]],["Green",["081f15","296448","4da457","b3de5b"]]],"inperfect 16":[["Colors 1\u20138",["13121e","52525e","ababb8","f4f4fc","492014","97561d","cc7749","f4bf82"]],["Colors 9\u201316",["fbde6d","df5d5f","c85eca","67379d","18598a","309bc6","296448","4da457"]]]};
+const PRESETS={"inperfect-128":@@RAMPS@@};
+const defaultRamps=()=>PRESETS['inperfect-128'].map(([name,colors])=>({name,colors:[...colors]}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R={};
@@ -951,6 +953,9 @@ $('dlSwatch').onclick=async()=>saveFile(fname('-swatches.png'),await canvasBlob(
 $('dlBalls').onclick=async()=>saveFile(fname('-spheres.png'),await canvasBlob(ballsCanvas()));
 $('dlTable').onclick=async()=>saveFile(fname('-table.png'),await canvasBlob(tableCanvas()));
 $('dl3').onclick=async()=>saveFile(fname('-color-space.png'),await canvasBlob(cv3));
+/*@host:start*/
+if(window.claude&&window.claude.use){nativeDl=false;TIP_DEMO=!TIP_URL;window.claude.use('downloads').then(d=>{if(d){dl=d;showSave()}}).catch(()=>{})}
+/*@host:end*/
 function showSave(){const on=canSave();$('dlbar').hidden=!on;$('dl3').hidden=!on;$('bkSave').hidden=!on;dirty.add('export');if(started)paint()}
 
 /* ---------- tab: saved ---------- */
@@ -1060,7 +1065,7 @@ $('tipHide').onclick=()=>{store.set(TKEY,{hide:Date.now()});$('tipCard').hidden=
 
 /* ---------- toolbar ---------- */
 $('preset').innerHTML='<option value="">Presets…</option>'+Object.keys(PRESETS).map(k=>`<option>${esc(k)}</option>`).join('');
-$('preset').onchange=e=>{const p=PRESETS[e.target.value];if(!p)return;snapshot(1);ramps=p.map(([name,colors])=>({name,colors:[...colors]}));cur=null;sel=null;selRamp=null;focus=-1;setName(e.target.value.replace(/ /g,'-'));say('Loaded '+e.target.value+'.');e.target.value='';render()};
+$('preset').onchange=e=>{if(!e.target.value)return;snapshot(1);ramps=defaultRamps();cur=null;sel=null;selRamp=null;focus=-1;setName(e.target.value);say('Loaded '+e.target.value+'.');e.target.value='';render()};
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;e.target.value='';
   if(/\.(png|gif)$/i.test(f.name)){
@@ -1090,10 +1095,14 @@ function start(hot){
     if(st.gen)G={...DEF,...st.gen};if(st.hm)HM={...HM,...st.hm};if(st.v)V={...V,...st.v};if(st.s3)S3={...S3,...st.s3};if(typeof st.fmt==='string')FMT=st.fmt;
     if(!SCHEMES[HM.scheme])HM.scheme='triadic';
     if(typeof st.cur==='string'&&LIB.some(e=>e.id===st.cur))cur=st.cur;
-  }else ramps=PRESETS['inperfect 128'].map(([name,colors])=>({name,colors:[...colors]}));
+  }else ramps=defaultRamps();
   tipSetup();showSave();render();show(location.hash.slice(1)||'ramps');
 }
 let hostBoot=false;
+/*@host:start*/
+{const h=window.claude&&window.claude.hot;
+  if(h&&h.snapshot&&h.ready){try{h.snapshot(()=>({state:stateObj()}));h.ready(d=>start(d&&d.state));hostBoot=true;setTimeout(start,1500)}catch(e){hostBoot=false}}}
+/*@host:end*/
 if(!hostBoot)start();
 }
 </script>

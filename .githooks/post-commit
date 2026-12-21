@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rebuild only after Git has committed the new VERSION.
+python3 tools/build.py || {
+  echo "Commit saved, but the app build failed. Fix the error and rerun python3 tools/build.py." >&2
+  exit 1
+}

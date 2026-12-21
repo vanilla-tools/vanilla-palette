@@ -1,0 +1,8 @@
+# Generated app, font files and browser-test output.
+/dist/
+/tools/font/
+/tests/out/
+
+# Local Python tooling.
+/.venv/
+__pycache__/
