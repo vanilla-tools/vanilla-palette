@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git has already chosen the merge tree, so a version staged here would be left out.
+echo "Finish the merge with 'git commit' to include the automatic VERSION bump." >&2
+exit 1

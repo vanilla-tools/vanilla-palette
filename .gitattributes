@@ -1,0 +1,6 @@
+# Keep the hook shebangs portable across checkouts.
+.githooks/* text eol=lf
+VERSION text eol=lf
+
+# Preserve JASC-PAL line endings when checking out the palette files.
+palettes/*.pal text eol=crlf
