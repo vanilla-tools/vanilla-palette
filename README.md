@@ -4,6 +4,7 @@ Build pixel-art palettes and see how each ramp shades a sphere. The editor runs
 offline in a browser, with its font and palette embedded in one HTML file.
 
 ## Run the app
+Latest version directly in [github pages](https://vanilla-tools.github.io/vanilla-palette/)
 
 1. [Download vanilla-palette.html](https://github.com/vanilla-tools/vanilla-palette/releases/latest/download/vanilla-palette.html).
 2. Double-click the downloaded file to open it in your browser.
