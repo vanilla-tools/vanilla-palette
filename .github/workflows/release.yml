@@ -52,3 +52,25 @@ jobs:
           latest=false
           if [[ "$head" == "$GITHUB_SHA" ]]; then latest=true; fi
           gh release edit "$tag" --draft=false --latest="$latest"
+
+      - name: Prepare the website
+        run: |
+          mkdir -p _site
+          cp dist/vanilla-palette.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: _site
+
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
