@@ -5,14 +5,13 @@ offline in a browser, with its font and palette embedded in one HTML file.
 
 ## Run the app
 
-From the repository root, build with Python 3. The standard library is enough.
+1. [Download vanilla-palette.html](https://github.com/vanilla-tools/vanilla-palette/releases/latest/download/vanilla-palette.html).
+2. Double-click the downloaded file to open it in your browser.
 
-```sh
-python3 tools/build.py
-```
-
-Open **`dist/vanilla-palette.html`** in a browser. You can copy just that file
-to another computer. The footer shows the app version from [VERSION](VERSION).
+That one file is the entire app. You can use it offline without installing
+anything. On the [Releases page](https://github.com/vanilla-tools/vanilla-palette/releases),
+choose **vanilla-palette.html** under **Assets**. The source archives are for
+contributors.
 
 ## Try a ramp
 
@@ -58,9 +57,22 @@ increments the patch in [VERSION](VERSION) and rebuilds the app. Merges
 that need a commit pause for `git commit` so they include the new version.
 See the [Git workflow](PROJECT.md#git-workflow) for details.
 
-Edit the [HTML template](src/index.html) and rebuild to preview changes.
-The build embeds the current version and palette and removes preview-only
+### Build from source
+
+To preview changes to the [HTML template](src/index.html) or the palette,
+run this command from the repository root with Python 3.
+
+```sh
+python3 tools/build.py
+```
+
+Open `dist/vanilla-palette.html` in your browser. The build uses the Python
+standard library to embed the version and palette and remove preview-only
 code. Git ignores the generated `dist/` directory.
+
+Each push to `main`, including a merged pull request, triggers the
+[release workflow](.github/workflows/release.yml). It builds and tests the
+app before attaching `vanilla-palette.html` to a GitHub release.
 
 ### Browser tests
 

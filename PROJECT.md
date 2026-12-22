@@ -1,7 +1,7 @@
 # vanilla-palette
 
 Read [AGENTS.md](AGENTS.md) first. [README.md](README.md) covers the user
-workflow, [build command](README.md#run-the-app),
+workflow, [build command](README.md#build-from-source),
 [browser tests](README.md#browser-tests) and site settings.
 
 ## Mission and architecture
@@ -81,9 +81,14 @@ before changing persisted data, backup formats or public interfaces.
 - The link and naming fixtures depend on the default `SITE` declaration.
   Keep personal URLs out of the shared download. Check configured builds
   separately. The simulated frame does not verify a live deployment.
-- The only distribution file is `dist/vanilla-palette.html`. Rebuild from
-  the intended commit before distribution. Publication, deployment and access
-  to real user data require explicit user authorization.
+- The only distribution file is `dist/vanilla-palette.html`. Keep it out of
+  Git. The [release workflow](.github/workflows/release.yml) runs the browser
+  suite on the tip of each push to `main`, including merges. It attaches the
+  tested file as `vanilla-palette.html` before publishing the release.
+- Release tags use `v<version>+<12-character commit SHA>` because hosted merges
+  can reuse a version. The app footer still matches `VERSION`. Rerunning the
+  same commit skips a published release and can resume a failed draft. Only
+  the current tip of `main` is marked latest. Previous releases remain available.
 
 ## Git workflow
 
@@ -113,9 +118,9 @@ conflict by staging the higher version before committing.
 These local hooks do not run on a remote host. Replaying existing commits can
 also skip them. Check the resulting tree with `git show HEAD:VERSION`.
 
-The current branch is `main`. No branching strategy or release schedule has
-been specified. Review each committed tree and its `VERSION` together.
-Publishing is a separate decision.
+Review the committed tree and its `VERSION` before pushing. A push to `main`
+triggers publication and requires explicit user authorization. To stop future
+automatic releases, disable the release workflow on GitHub with authorization.
 
 ## Coordination and decisions
 
@@ -126,11 +131,12 @@ Use `.agents/workspace/` for local records when the
 shared channel in the task only when peers are assigned. For event-triggered
 work, follow [staged execution](.agents/policies/staged-execution.md).
 
-Release status, operator environment and publishing destinations are unspecified.
-The displayed version alone does not establish a deployment.
+The displayed version alone does not establish that a release was published.
 
 ## Standing user decisions
 
 - “version should be autoincremeted on each commit…” — 2026-12-21, repository versioning.
 - “version contains the app’s version and the app should be in sync with that version.” — 2026-12-21, app builds.
 - “only inperfect-128 palette should be preset” — 2026-12-21, built-in palettes.
+- “the users downloading the “app” should not run python” — 2026-12-22, standalone distribution.
+- “there should be an action, which creates a release, when a new main merge/commit was done. no need for a version checked into the repo” — 2026-12-22, GitHub releases. This supersedes the proposed checked-in HTML download.

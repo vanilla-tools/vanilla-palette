@@ -1,0 +1,54 @@
+name: Release standalone app
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-main
+  queue: max
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and test the standalone HTML
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.65.1
+          .venv/bin/python -m playwright install --with-deps chromium --only-shell
+          .venv/bin/python tests/run_all.py
+          sha256sum dist/vanilla-palette.html
+
+      - name: Publish the tested file
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          # GitHub merges can share VERSION because local hooks don't run on GitHub.
+          tag="v${version}+${GITHUB_SHA:0:12}"
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" == false ]]; then
+              echo "$tag is already published."
+              exit 0
+            fi
+          else
+            gh release create "$tag" --draft --target "$GITHUB_SHA" \
+              --title "vanilla-palette $version" \
+              --notes "Download vanilla-palette.html below and open it in your browser. The editor works offline."
+          fi
+
+          # A failed upload can be retried while the release is still a draft.
+          gh release upload "$tag" dist/vanilla-palette.html --clobber
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          latest=false
+          if [[ "$head" == "$GITHUB_SHA" ]]; then latest=true; fi
+          gh release edit "$tag" --draft=false --latest="$latest"
